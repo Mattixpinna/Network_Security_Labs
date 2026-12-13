@@ -67,7 +67,7 @@ class MyHandler(http.server.SimpleHTTPRequestHandler):
         
         self._send(404, "text/plain", b"NOT FOUND\n")
 
-    def _send(self, code, ctype, body: bytes, cookie=None):
+    def _send(self, code, ctype, body, cookie=None):
             self.send_response(code)
             self.send_header("Content-Type", ctype)
             self.send_header("Content-Length", str(len(body)))

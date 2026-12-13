@@ -9,10 +9,9 @@ COMMANDS = [b'ECHO', b'PING', b'SET', b'GET', b'QUIT']
 
 server = socket.socket(socket.AF_INET, socket.SOCK_STREAM) 
 server.bind((bind_ip, bind_port)) 
-# maximum backlog of connections set to 5
 server.listen(5) 
 
-print(f"[+] Listening on port {bind_ip} : {bind_port}")                            
+print(f"Listening on port {bind_ip} : {bind_port}")                            
 
 diz = {} 
 
@@ -22,7 +21,7 @@ def handle_client(client_socket):
     while True:
         user_input = client_socket.recv(1024)
         if not user_input:                     
-            break
+            continue
         buffer += user_input
         # assign all prompts to prompts and holds the rest of the recv in the buffer, ready to the next recv
         *prompts, buffer = buffer.split(b'\n')   
@@ -35,13 +34,11 @@ def handle_client(client_socket):
             command = parts[0]
 
             # if parts not in printable:
-            #     client_socket.send(b"ERR\n")
             if command == COMMANDS[1]:
                 client_socket.send(b"PONG\n")
 
             elif command == COMMANDS[0]:
                 data = parts[1] if len(parts) > 1 else b''
-                #data = user_input.strip().split(b' ', 1)
                 client_socket.send(data + b"\n")
 
             elif command == COMMANDS[-1]:
@@ -49,7 +46,7 @@ def handle_client(client_socket):
                 break
 
             elif command == COMMANDS[2]:
-                if not b' ' in parts[1]:
+                if len(parts) < 2 or b' ' not in parts[1]:
                     client_socket.send(b"ERR\n")
                 else:
                     key, value = parts[1].split(b' ', 1)

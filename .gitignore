@@ -1,15 +1,9 @@
-# macOS
 .DS_Store
 ._*
-
-# Editor
 .vscode/
-
-# Python
 __pycache__/
 *.py[cod]
 .venv/
 venv/
-
-# Office (file temporanei di Word/Excel aperti)
+# Office files
 ~$*

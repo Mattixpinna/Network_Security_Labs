@@ -65,6 +65,7 @@ class MyHandler(http.server.SimpleHTTPRequestHandler):
 
         if ctype != "application/json":
             self._send(415, "application/json", b'{"error": "invalid ctype"}')
+            return
 
         note_id = len(self.notes) + 1
         note = {"id": note_id, "text": data["text"]}
